@@ -6,10 +6,10 @@ readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = [
-    "fastapi==0.167.0",
-    "uvicorn[standard]==0.56.0",
-    "playwright==1.66.0",
-    "yt-dlp[curl-cffi]==2026.12.6",
+    "fastapi==0.168.4",
+    "uvicorn[standard]==0.58.0",
+    "playwright==1.66.1",
+    "yt-dlp[curl-cffi]==2026.12.12",
     "m3u8==6.0.0",
     "httpx==0.29.0",
     "sqlalchemy[asyncio]==2.1.10",
@@ -35,7 +35,7 @@ dev = [
     "pytest-cov==7.1.0",
     "httpx==0.29.0",
     "pre-commit==4.7.0",
-    "ruff==0.17.7",
+    "ruff==0.17.8",
 ]
 
 [tool.pytest.ini_options]
