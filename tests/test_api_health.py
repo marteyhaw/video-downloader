@@ -2,19 +2,9 @@
 
 from unittest.mock import patch
 
-import pytest
-from fastapi.testclient import TestClient
 
-from backend.main import app
-
-
-@pytest.fixture
-def client():
-    return TestClient(app)
-
-
-def test_health_returns_ok(client):
-    response = client.get("/api/health")
+async def test_health_returns_ok(test_client):
+    response = await test_client.get("/api/health")
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "ok"
@@ -23,11 +13,11 @@ def test_health_returns_ok(client):
     assert "database_path" in data
 
 
-def test_health_reflects_ffmpeg_availability(client):
+async def test_health_reflects_ffmpeg_availability(test_client):
     with patch("backend.main.check_ffmpeg", return_value=False):
-        data = client.get("/api/health").json()
+        data = (await test_client.get("/api/health")).json()
         assert data["ffmpeg_available"] is False
 
     with patch("backend.main.check_ffmpeg", return_value=True):
-        data = client.get("/api/health").json()
+        data = (await test_client.get("/api/health")).json()
         assert data["ffmpeg_available"] is True

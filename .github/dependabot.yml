@@ -8,6 +8,9 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "ci"
+    # Match the 7-day minimum-release-age in frontend/.npmrc (Dependabot's default is 3).
+    cooldown:
+      default-days: 7
     groups:
       github-actions:
         patterns: ["*"]
@@ -20,6 +23,8 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "deps"
+    cooldown:
+      default-days: 7
     groups:
       python-minor-patch:
         patterns: ["*"]
